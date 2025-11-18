@@ -1,0 +1,15 @@
+Name
+Age
+Gender
+BloodType
+MedicalCondition
+DateOfAdmission
+Doctor
+Hospital
+InsuranceProvider
+BillingAmount
+RoomNumber
+AdmisisonType
+DischargeDate
+Medication
+TestResults
