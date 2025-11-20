@@ -2,6 +2,7 @@ from pyspark.sql import SparkSession
 from dotenv import load_dotenv 
 import os
 from config import jdbc_url, connection_properties
+import matplotlib.pyplot as plt
 
 # Load environment variables from .env file
 load_dotenv()
@@ -28,10 +29,11 @@ df = df.withColumnRenamed("Blood Type", "BloodType") \
               .withColumnRenamed("Discharge Date", "DischargeDate") \
               .withColumnRenamed("Test Results", "TestResults")
 
+df = df.filter(df['age'] >= 60).sort(df["age"], ascending=True)
 
 # Show schema and sample data
 df.printSchema()
-df.show(5)
+df.show() 
 
 # Write DataFrame to MySQL database
 try:
